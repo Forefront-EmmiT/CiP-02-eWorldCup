@@ -4,10 +4,10 @@ import data from '../../data/participantsList.json';
 import { validateFormInput } from '../../validation/formValidation';
 import { roundRobin } from '../../utils/roundRobin';
 import { ResultComponent } from '../ResultComponent/ResultComponent';
-import type { Match } from '../../types/types'
+import type { Match } from '../../types/types';
 
 const FormComponent = () => {
-  const [players, setplayers] = useState<string>('');
+  const [players, setPlayers] = useState<string>('');
   const [rounds, setRounds] = useState<string>('');
   const [currentRound, setCurrentRound] = useState<Match[]>([]);
 
@@ -21,7 +21,7 @@ const FormComponent = () => {
 
     if (validation.isValid) {
       const round = roundRobin(n, d, data);
-      setCurrentRound(round.matches)
+      setCurrentRound(round.matches);
     } else {
       console.log(validation.errorMsg);
     }
@@ -36,7 +36,7 @@ const FormComponent = () => {
           id="playerInput"
           data-testid="players-input"
           value={players}
-          onChange={e => setplayers(e.target.value)}
+          onChange={e => setPlayers(e.target.value)}
           required
         />
         <label htmlFor="roundsInput">
@@ -54,7 +54,7 @@ const FormComponent = () => {
       </form>
 
       {currentRound.length > 0 && (
-        <ResultComponent matches={currentRound} />
+        <ResultComponent matches={currentRound} n={Number(players)} />
       )}
     </>
   );
