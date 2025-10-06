@@ -6,9 +6,10 @@ import { remainingMatches } from '../../utils/remainingMatches';
 interface ResultComponentProps {
   matches: Match[];
   n: number;
+  D: number;
 }
 
-export const ResultComponent = ({ matches, n }: ResultComponentProps) => {
+export const ResultComponent = ({ matches, n, D }: ResultComponentProps) => {
   return (
     <>
       <h2>Result:</h2>
@@ -16,7 +17,7 @@ export const ResultComponent = ({ matches, n }: ResultComponentProps) => {
         <p key={index}>{formatRound(match)}</p>
       ))}
       <p>Max rounds: {maxRounds(n)}</p>
-      <p>{remainingMatches()}</p>
+      <p>Remaining matches: {remainingMatches(n, D)}</p>
     </>
   );
 };

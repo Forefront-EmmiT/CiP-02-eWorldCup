@@ -10,6 +10,7 @@ const FormComponent = () => {
   const [players, setPlayers] = useState<string>('');
   const [rounds, setRounds] = useState<string>('');
   const [currentRound, setCurrentRound] = useState<Match[]>([]);
+  const [roundsPlayed, setRoundsPlayed] = useState<string>('');
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -50,11 +51,20 @@ const FormComponent = () => {
           onChange={e => setRounds(e.target.value)}
           required
         />
+        <label htmlFor="roundsInput">Rounds played*</label>
+        <input
+          type="number"
+          id="roundsPlayed"
+          data-testid="rounds-played"
+          value={roundsPlayed}
+          onChange={e => setRoundsPlayed(e.target.value)}
+          required
+        />
         <button type="submit">Submit</button>
       </form>
 
       {currentRound.length > 0 && (
-        <ResultComponent matches={currentRound} n={Number(players)} />
+        <ResultComponent matches={currentRound} n={Number(players)} D={Number(roundsPlayed)}/>
       )}
     </>
   );
