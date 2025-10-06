@@ -2,6 +2,7 @@ import { formatRound } from '../../utils/formatRound';
 import type { Match } from '../../types/types';
 import { maxRounds } from '../../utils/maxRounds';
 import { remainingMatches } from '../../utils/remainingMatches';
+import { getOpponentInRounds } from '../../utils/getOpponentInRound';
 
 interface ResultComponentProps {
   matches: Match[];
@@ -18,6 +19,7 @@ export const ResultComponent = ({ matches, n, D }: ResultComponentProps) => {
       ))}
       <p>Max rounds: {maxRounds(n)}</p>
       <p>Remaining matches: {remainingMatches(n, D)}</p>
+      <p>{getOpponentInRounds()}</p>
     </>
   );
 };
