@@ -111,7 +111,7 @@ const FormComponent = () => {
 
               <div className="input-group">
                 <label htmlFor="playerIndex">
-                  Player positions start from 0:
+                  Player positions start from 0*
                 </label>
                 <input
                   type="number"
@@ -121,13 +121,10 @@ const FormComponent = () => {
                   onChange={e => setPlayerIndex(e.target.value)}
                   required
                 />
-                <small className="help-text">
-                  Player positions start from 0
-                </small>
               </div>
 
               <div className="input-group">
-                <label htmlFor="whatWound">Round number:</label>
+                <label htmlFor="whatWound">Round number*</label>
                 <input
                   type="number"
                   id="whatRound"

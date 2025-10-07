@@ -9,6 +9,7 @@ export function getOpponentInRounds(n: number, i: number, d: number) {
     firstPlayer = players[i].name;
     secondPlayer = players[((d + n - i) % (n - 1)) + 1].name;
   } else {
+    // TODO: Round robin for fake players
     firstPlayer = `Player ${i}`;
     secondPlayer = `Player ${((d + n - i) % (n - 1)) + 1}`;
   }
